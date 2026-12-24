@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1WLPT91H3"></script>
@@ -11,7 +11,8 @@
   </script>
 
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Pranav Mehra, a software engineer and game developer in Tampa, Florida: projects, skills and contact.">
   <meta name="milestone" content="Portfolio">
   <title>Pranav's Website</title>
 
@@ -21,25 +22,41 @@
     integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
     crossorigin="anonymous"
   >
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Press Start 2P is declared in style.css; preloading the file skips Google's extra stylesheet request -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script&family=Press+Start+2P&display=swap"
-    rel="stylesheet"
+    rel="preload"
+    href="https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
   >
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   <link href="style.css" rel="stylesheet" type="text/css">
+
+  <!-- Scripts download in parallel and run after the page is parsed, so they never hold up the first paint -->
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
+    integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+    crossorigin="anonymous"
+  ></script>
+  <script defer src="script.js"></script>
 </head>
 
 <body class="scroll-top">
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top navbar-dark custom-navbar">
-    <div class="container d-flex justify-content-between align-items-center">
-      <!-- Timer Section on the Left -->
+    <div class="container">
+      <!-- Game HUD on the Left (filled in by script.js; hidden on touch screens) -->
       <div id="timer-container" class="d-flex align-items-center">
-        <div id="best-time" class="d-none d-md-block me-3">Best Time: --</div>
-        <div id="dash-between-time" class="d-none d-md-block me-3">--</div>
-        <div id="timer" class="text">Time: 0s</div>
+        <div id="best-time" class="d-none d-md-block">Best --:--</div>
+        <div id="timer">Time 0:00</div>
+        <div id="game-hint" aria-live="polite"></div>
       </div>
 
       <!-- Hamburger Icon on the Right -->
@@ -48,7 +65,7 @@
         type="button"
         data-bs-toggle="collapse"
         data-bs-target="#nav-collapse"
-        aria-controls="navbarNavAltMarkup"
+        aria-controls="nav-collapse"
         aria-expanded="false"
         aria-label="Toggle navigation"
         style="background-color: #222222;"
@@ -57,15 +74,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
       </button>
-    </div>
 
-    <!-- Collapsible Links -->
-    <div class="collapse navbar-collapse" id="nav-collapse">
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="#container-foreground-hs-img">Home</a>
-        <a class="nav-link" href="#projects-section">Projects</a>
-        <a class="nav-link" href="#skills-section">Skills</a>
-        <a class="nav-link" href="#contact-section">Contact</a>
+      <!-- Collapsible Links -->
+      <div class="collapse navbar-collapse" id="nav-collapse">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="#container-foreground-hs-img">Home</a>
+          <a class="nav-link" href="#projects-section">Projects</a>
+          <a class="nav-link" href="#skills-section">Skills</a>
+          <a class="nav-link" href="#contact-section">Contact</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -75,8 +92,7 @@
     <div id="game-area">
       <div id="spaceship"></div>
     </div>
-    <script src="script.js"></script>
-    <!-- spaceship code ends -->
+    <!-- spaceship code ends (logic lives in script.js) -->
 
     <h1 id="name">Pranav Mehra</h1>
 
@@ -85,88 +101,25 @@
     </h4>
 
     <div id="bio-container">
-      <span id="bio-text" class="px-3 mb-4"></span>
+      <span id="bio-text" class="bio-line px-3 mb-4"></span>
+      <!-- Invisible copy of the longest message: reserves the box's height so it never jumps.
+           script.js types this text (and the two short lines it alternates with) into #bio-text. -->
+      <span id="bio-ghost" class="bio-line px-3 mb-4" aria-hidden="true">Hi and welcome to my virtual headquarters! I'm currently engaged on a project so revolutionary that it will enable users to dive headfirst into a simulated fight (yes, you heard right), with rules, drama, and a quantifiable outcome. And if that does not get your juices flowing, don't fret-I've got a stash of past projects to blow your mind, entertain, and perhaps confound you. Drop by!</span>
+      <noscript><style>#bio-ghost { visibility: visible; }</style></noscript>
     </div>
 
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script>
-      function startFirstTyped() {
-        return new Typed("#bio-text", {
-          strings: [
-            "Hi and welcome to my virtual headquarters! I'm currently engaged on a project so revolutionary that it will enable users to dive headfirst into a simulated fight (yes, you heard right), with rules, drama, and results a quantifiable outcome. And if that does not get your juices flowing, don't fret-I've got a stash of past projects to blow your mind, entertain, and perhaps confound you. Drop by!"
-          ],
-          typeSpeed: 25,
-          backSpeed: 5,
-          startDelay: 10,
-          backDelay: 10000,
-          showCursor: false,
-          fadeOut: true,
-          loop: false,
-          onComplete: function() {
-            setTimeout(startSecondTyped, 10000);
-          }
-        });
-      }
-
-      function startSecondTyped() {
-        return new Typed("#bio-text", {
-          strings: [
-            "Step into the ring-virtually, of course. No broken noses, just broken strategies."
-          ],
-          typeSpeed: 25,
-          backSpeed: 5,
-          startDelay: 10,
-          backDelay: 3000,
-          showCursor: false,
-          fadeOut: true,
-          loop: false,
-          onComplete: function() {
-            setTimeout(startThirdTyped, 3000);
-          }
-        });
-      }
-
-      function startThirdTyped() {
-        return new Typed("#bio-text", {
-          strings: [
-            "Hi and welcome to my virtual headquarters! I'm currently engaged on a project so revolutionary that it will enable users to dive headfirst into a simulated fight (yes, you heard right), with rules, drama, and results a quantifiable outcome. And if that does not get your juices flowing, don't fret-I've got a stash of past projects to blow your mind, entertain, and perhaps confound you. Drop by!"
-          ],
-          typeSpeed: 25,
-          backSpeed: 5,
-          startDelay: 10,
-          backDelay: 10000,
-          showCursor: false,
-          fadeOut: true,
-          loop: false,
-          onComplete: function() {
-            setTimeout(startFourthTyped, 10000);
-          }
-        });
-      }
-
-      function startFourthTyped() {
-        return new Typed("#bio-text", {
-          strings: [
-            "No helmets required-just bring your curiosity and maybe a snack."
-          ],
-          typeSpeed: 25,
-          backSpeed: 5,
-          startDelay: 10,
-          backDelay: 3000,
-          showCursor: false,
-          fadeOut: true,
-          loop: false,
-          onComplete: function() {
-            setTimeout(startFirstTyped, 3000);
-          }
-        });
-      }
-
-      startFirstTyped();
-    </script>
-
     <section class="image-container">
-      <img id="foreground-headshot-img" class="rounded-circle shadow mb-3" src="img/image_2_6_nobackground.png" alt="Headshot Image">
+      <img
+        id="foreground-headshot-img"
+        class="rounded-circle shadow mb-3"
+        src="img/headshot-444.png"
+        srcset="img/headshot-444.png 444w, img/image_2_6_nobackground.png 768w"
+        sizes="(max-width: 500px) 250px, (max-width: 1100px) 350px, 444px"
+        width="444"
+        height="592"
+        decoding="async"
+        alt="Headshot Image"
+      >
     </section>
 
     <div class="center-content">
@@ -212,7 +165,7 @@
 
   <!-- Projects section -->
   <section id="projects-section">
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-slide="false">
+    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="false">
       <div class="carousel-indicators">
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -223,21 +176,21 @@
 
       <div class="carousel-inner">
         <div class="carousel-item active">
-          <video autoplay muted loop playsinline class="d-block w-100">
+          <video muted loop playsinline preload="none" data-poster="img/posters/risk.jpg" class="d-block w-100">
             <source src="img/Risk-video.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
           <h2 class="carousel-title">Risk</h2>
           <div id="risk-caption" class="carousel-caption d-md-block">
             <p class="caption-text">
-              The ultimate playing card game of calculated gambles and bold decisions. Players face a thrilling dilemma each turn: select the right card and decide whether to hit or stand, balancing strategy and nerve in a game where every move could lead to triumph or disaster. Are you ready to take the Risk? In development
+              The ultimate playing card game of calculated gambles and bold decisions. Players face a thrilling dilemma each turn: select the right card and decide whether to hit or stand, balancing strategy and nerve in a game where every move could lead to triumph or disaster. Are you ready to take the Risk?
             </p>
           </div>
           <p class="in-dev-cap">In Development</p>
         </div>
 
         <div class="carousel-item">
-          <video autoplay muted loop playsinline class="d-block w-100">
+          <video muted loop playsinline preload="none" data-poster="img/posters/squared.jpg" data-loop-end="8" class="d-block w-100">
             <source src="img/Squared-video.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -251,7 +204,7 @@
         </div>
 
         <div class="carousel-item">
-          <video autoplay muted loop playsinline class="d-block w-100">
+          <video muted loop playsinline preload="none" data-poster="img/posters/employee216.jpg" class="d-block w-100">
             <source src="img/Employee-216-intro-2.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -264,7 +217,7 @@
         </div>
 
         <div class="carousel-item">
-          <video autoplay muted loop playsinline class="d-block w-100">
+          <video muted loop playsinline preload="none" data-poster="img/posters/solitaire.jpg" class="d-block w-100">
             <source src="img/Solitaire-video.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -277,7 +230,7 @@
         </div>
 
         <div class="carousel-item">
-          <img src="img/space.png" class="d-block w-100" alt="Space Shooter preview">
+          <img src="img/space.png" class="d-block w-100" alt="Space Shooter preview" width="1912" height="848" loading="lazy" decoding="async">
           <h2 class="carousel-title">Space Shooter</h2>
           <div id="space-shooter-caption" class="carousel-caption d-md-block">
             <p class="caption-text">
@@ -305,48 +258,48 @@
       <h2 id="skills-title">Skills</h2>
       <div class="row">
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/Unity-Icon-Square.png" alt="Unity logo">
+          <img class="img-skill" src="img/skills/unity.png" width="200" height="200" loading="lazy" decoding="async" alt="Unity logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/c-sharp-c-icon-1822x2048-wuf3ijab.png" alt="C# logo">
+          <img class="img-skill" src="img/skills/csharp.png" width="178" height="200" loading="lazy" decoding="async" alt="C# logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/HTML5_logo_and_wordmark.svg.png" alt="HTML5 logo">
+          <img class="img-skill" src="img/skills/html5.png" width="200" height="200" loading="lazy" decoding="async" alt="HTML5 logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/css-icon.png" alt="CSS logo">
+          <img class="img-skill" src="img/skills/css.png" width="200" height="200" loading="lazy" decoding="async" alt="CSS logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/java-icon-paper.png" alt="Java logo">
+          <img class="img-skill" src="img/skills/java.png" width="200" height="200" loading="lazy" decoding="async" alt="Java logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/c++icon.png" alt="C++ logo">
+          <img class="img-skill" src="img/skills/cpp.png" width="200" height="200" loading="lazy" decoding="async" alt="C++ logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/bootstrap-icon.png" alt="Bootstrap logo">
+          <img class="img-skill" src="img/skills/bootstrap.png" width="154" height="200" loading="lazy" decoding="async" alt="Bootstrap logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/c_original_logo_icon_146611.png" alt="C logo">
+          <img class="img-skill" src="img/skills/c.png" width="200" height="200" loading="lazy" decoding="async" alt="C logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/js-icon.png" alt="JavaScript logo">
+          <img class="img-skill" src="img/skills/js.png" width="167" height="200" loading="lazy" decoding="async" alt="JavaScript logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/03-06-01-riscv-hero.svg" alt="RISC-V logo">
+          <img class="img-skill" src="img/03-06-01-riscv-hero.svg" width="400" height="475" loading="lazy" decoding="async" alt="RISC-V logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/asm-200.png" alt="ASM logo">
+          <img class="img-skill" src="img/asm-200.png" width="200" height="200" loading="lazy" decoding="async" alt="ASM logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/python-icon.png" alt="Python logo">
+          <img class="img-skill" src="img/skills/python.png" width="200" height="200" loading="lazy" decoding="async" alt="Python logo">
         </div>
         <div class="col-lg-2"></div>
         <div class="col-2 col-sm-2 col-md-3 col-lg-2"></div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/verilog-icon.png" alt="Verilog logo">
+          <img class="img-skill" src="img/verilog-icon.png" width="225" height="225" loading="lazy" decoding="async" alt="Verilog logo">
         </div>
         <div class="skill-html col-4 col-sm-4 col-md-3 col-lg-2">
-          <img class="img-skill" src="img/premierepro-icon.png" alt="Premiere Pro logo">
+          <img class="img-skill" src="img/premierepro-icon.png" width="360" height="360" loading="lazy" decoding="async" alt="Premiere Pro logo">
         </div>
       </div>
     </div>
@@ -360,7 +313,7 @@
     <div class="row align-items-start">
       <div class="skill-html">
         <a href="https://www.linkedin.com/in/pranav-portfolio">
-          <img class="img-contact" src="img/linkedin-icon.png" alt="LinkedIn logo">
+          <img class="img-contact" src="img/linkedin-icon.png" width="256" height="256" loading="lazy" decoding="async" alt="LinkedIn logo">
         </a>
       </div>
     </div>
@@ -369,13 +322,7 @@
 
   <!-- Footer section -->
   <section id="footer-section">
-    <h5 id="footer-text">© Pranav Mehra 2024</h5>
+    <h5 id="footer-text">© Pranav Mehra <span id="year">2026</span></h5>
   </section>
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-    crossorigin="anonymous"
-  ></script>
 </body>
 </html>

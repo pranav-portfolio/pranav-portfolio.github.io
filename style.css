@@ -1,5 +1,22 @@
 /* You can add custom CSS and extend Bootstrap styles in this file. */
 
+/* Press Start 2P, Latin characters only (all this site uses). Declared here instead of
+   loading Google's stylesheet, which saved a render-blocking request; the file itself is
+   preloaded in index.html. */
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html {
+  /* Keep section headings clear of the fixed navbar when jumping to them */
+  scroll-padding-top: 64px;
+}
+
 body {
   position: relative;
   margin: 0;
@@ -27,7 +44,7 @@ body {
 /* Foreground image */
 #foreground-headshot-img {
   max-width: 100%;
-  top: 150px;
+  height: auto;
 }
 
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
@@ -45,6 +62,8 @@ body {
   margin-top: 20px;
   padding: 10px;
   font-family: "Press Start 2P", sans-serif;
+  /* Shrinks on phones instead of being cut off */
+  font-size: clamp(1.4rem, 7vw, 2.5rem);
 }
 
 .h1 {
@@ -74,53 +93,40 @@ body {
   color: #fff;
 }
 
-#infoContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: right;
-  margin: auto;
-  overflow: hidden;
-  position: absolute;
-  right: calc(30vmax + 10% - 80px);
-  width: fit-content;
-}
-
-.infoBox {
-  color: #fff;
-  display: flex;
-  flex-direction: row;
-  margin: 20px 0 20px auto;
-  padding: 16px 16px 0;
-  width: -webkit-fit-content;
-  width: -moz-fit-content;
-  width: fit-content;
-}
-
-.infoBoxText {
-  margin-left: 10px;
-}
-
 #bio-container {
+  position: relative;
+  display: grid;
   font-size: 16px;
   font-style: italic;
   border-radius: 20px;
   color: #00ff00;
   padding: 20px;
   margin: 40px 20px 20px 100px;
-  width: 60ch;
+  width: min(60ch, calc(100% - 120px));
   line-height: 2;
   background-color: rgba(0, 0, 0, 0.5);
   font-family: "Press Start 2P", sans-serif;
+  /* Typing changes the text 40 times a second; keep that re-layout inside this box */
+  contain: content;
 }
 
-#bio-text {
-  display: inline-block;
+/* The typed text and an invisible copy of the longest message share one grid
+   cell, so the box is always exactly tall enough and never jumps while typing. */
+#bio-container > .bio-line {
+  grid-area: 1 / 1;
   white-space: normal;
 }
 
-#bio-text::after {
+.bio-line::after {
   content: "|";
+}
+
+#bio-text::after {
   animation: cursor-blink 0.75s step-end infinite;
+}
+
+#bio-ghost {
+  visibility: hidden;
 }
 
 @keyframes cursor-blink {
@@ -135,92 +141,57 @@ body {
   width: 100%;
 }
 
-@media (min-width: 200px) {
-  #bio-container {
-    height: 1200px;
-  }
-}
-
-@media (min-width: 300px) {
-  #bio-container {
-    height: 1100px;
-  }
-}
-
-@media (min-width: 400px) {
-  #bio-container {
-    height: 800px;
-  }
-}
-
-@media (min-width: 450px) {
-  #bio-container {
-    height: 600px;
-  }
-}
-
-@media (min-width: 650px) {
-  #bio-container {
-    height: 480px;
-  }
-}
-
-@media (min-width: 1500px) {
-  #bio-container {
-    height: 300px;
-  }
-}
-
 @media (max-width: 1500px) {
-  #bio-container {
-    margin: 40px 20px 20px 10px;
-    width: 40ch;
-  }
-}
-
-@media (max-width: 1500px) {
-  #container-foreground-hs-img {
-    height: fit-content;
-  }
-
   #name {
-    position: relative;
-    top: auto;
-    right: auto;
-    transform: none;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
     margin-top: 10px;
     margin-left: 34px;
     margin-bottom: 1rem;
   }
 
   #phrase {
-    position: relative;
-    top: auto;
-    right: auto;
-    transform: none;
-    text-overflow: ellipsis;
-    overflow: hidden;
     margin-left: 20px;
     margin-bottom: 1rem;
   }
 
   #bio-container {
-    max-width: 100%;
-    position: relative;
     border-radius: 10px;
-    top: auto;
-    right: auto;
-    transform: none;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    margin-bottom: 20px;
+    margin: 40px 20px 20px 10px;
+    width: min(40ch, calc(100% - 30px));
   }
 }
 
-@media screen and (max-width: 950px) {
+@media (max-width: 575.98px) {
+  #name {
+    margin-left: 10px;
+  }
+
+  #bio-container {
+    font-size: 13px;
+    padding: 14px 10px;
+  }
+}
+
+/* On wide screens the headshot sits to the right of the bio: keep them apart */
+@media (min-width: 1101px) and (max-width: 1500px) {
+  #bio-container {
+    max-width: calc(97% - 470px);
+  }
+}
+
+@media (min-width: 1501px) and (max-width: 1675px) {
+  #bio-container {
+    max-width: calc(97% - 560px);
+  }
+}
+
+@media (min-width: 1676px) {
+  #bio-container {
+    max-width: calc(90% - 560px);
+  }
+}
+
+/* Below 1100px there's no room beside the bio, so the headshot moves to the bottom */
+@media screen and (max-width: 1100px) {
   #spacer-one {
     height: 400px;
     max-height: 400px;
@@ -228,18 +199,13 @@ body {
 
   .image-container {
     bottom: 0;
+    width: 350px;
   }
 }
 
 @media screen and (min-width: 950px) {
   .marquee-text-track-one {
     padding-top: 200px;
-  }
-}
-
-@media screen and (max-width: 1075px) {
-  .image-container {
-    width: 350px;
   }
 }
 
@@ -282,6 +248,12 @@ body {
   animation-direction: reverse;
 }
 
+/* No point animating the marquee while it's scrolled out of sight */
+body.hero-offscreen .marquee-text-track-one,
+body.hero-offscreen .marquee-text-track-two {
+  animation-play-state: paused;
+}
+
 @keyframes marquee-move-text {
   from {
     transform: translate3d(0, 0, 0);
@@ -299,6 +271,11 @@ body {
     black calc(100% - 5rem),
     transparent
   );
+}
+
+/* Low-power devices: the edge fade is a mask the GPU redraws every frame, so drop it */
+body.lite .fadeout-horizontal {
+  mask-image: none;
 }
 
 .center-content {
@@ -322,14 +299,6 @@ body {
   transform: rotate(17deg);
 }
 
-.marquee-text-track {
-  display: flex;
-  padding-left: 4.8rem;
-  gap: 4.8rem;
-  width: max-content;
-  animation: marquee-move-text var(--speed, 10s) linear infinite var(--direction, forwards);
-}
-
 .marquee-text p {
   border: 1px solid #00ff00;
   background-color: #141414;
@@ -338,14 +307,10 @@ body {
   font-size: 16px;
 }
 
-.reverse {
-  animation: marquee-move-text var(--speed, 30s) linear infinite var(--direction, reverse);
-}
-
 /* Footer */
 #footer-section {
   height: 75px;
-  width: 100vw;
+  width: 100%;
   background-color: black;
   color: #ccf3f5;
   text-align: center;
@@ -360,6 +325,7 @@ body {
 /* Skills */
 .img-skill {
   height: 100px;
+  width: auto;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -396,15 +362,6 @@ section#skills-section {
   font-family: "Press Start 2P", sans-serif;
 }
 
-#html-text {
-  text-align: center;
-  background-color: black;
-  border-radius: 30px;
-  padding: 10px;
-  font-weight: 400;
-  opacity: 0.85;
-}
-
 /* Contact */
 section#contact-section {
   background-color: #000;
@@ -414,6 +371,7 @@ section#contact-section {
 
 .img-contact {
   height: 80px;
+  width: auto;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -423,19 +381,6 @@ section#contact-section {
   padding: 10px;
   background-color: #00ff00;
   border-radius: 20px;
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  width: 100%;
-  opacity: 0;
-  transition: 0.5s ease;
-  background-color: #008cba;
 }
 
 .img-contact:hover {
@@ -457,38 +402,54 @@ section#projects-section {
   width: 100%;
 }
 
-#carouselExampleCaptions {
-  height: 75%;
-}
-
-.carousel-item video {
-  object-fit: cover;
-  object-position: center;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-}
-
+.carousel-item video,
 .carousel-item img {
   object-fit: cover;
   object-position: center;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
+  /* Fits under the fixed navbar, so the caption and slide dots aren't cut off at the bottom */
+  height: calc(100vh - 64px);
+  height: calc(100svh - 64px);
+  width: 100%;
 }
 
-.carousel-item:after {
-  content: "";
+/* Play/Pause button added to each video by script.js. While playing it's a small
+   button in the top-left corner... */
+.video-toggle {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 75%;
+  z-index: 3; /* above the carousel arrows and caption */
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  font-family: "Press Start 2P", sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  color: #00ff00;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid #00ff00;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ...and while paused it's a big Play button in the middle of the video. */
+.video-toggle.is-paused {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 28px;
+  font-size: 16px;
+  border-width: 2px;
+}
+
+.video-toggle:hover,
+.video-toggle:focus-visible {
+  color: #000;
+  background-color: #00ff00;
 }
 
 .carousel-caption {
   z-index: 1;
+  /* Sit above the slide indicators instead of covering them */
+  bottom: 3rem;
   font-family: "Press Start 2P", sans-serif;
   background-color: rgba(0, 0, 0, 0.7);
   border-radius: 20px;
@@ -507,9 +468,12 @@ section#projects-section {
   bottom: -15px;
 }
 
+/* On narrow screens the bottom edge is taken by the slide indicators */
 @media screen and (max-width: 950px) {
   .in-dev-cap {
-    right: 0;
+    top: 10px;
+    right: 10px;
+    bottom: auto;
   }
 }
 
@@ -517,24 +481,21 @@ section#projects-section {
   position: absolute;
   z-index: 1;
   font-family: "Press Start 2P", sans-serif;
-  font-size: 50px;
+  /* Scales down on phones so long titles like "Employee 216" fit */
+  font-size: clamp(1.25rem, 6vw, 3.125rem);
   top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
   background-color: rgba(0, 0, 0, 0.7);
   color: #fff;
   border-radius: 20px;
   padding: 10px 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-block;
   text-align: center;
 }
 
 /* Spaceship */
-#content {
-  height: 200vh;
-  position: relative;
-}
-
 #game-area {
   width: 100%;
   height: 100vh;
@@ -551,8 +512,9 @@ section#projects-section {
   height: 50px;
   position: absolute;
   left: 50%;
-  bottom: 10%;
-  transform: translateX(-50%);
+  top: 50%;
+  /* Centred on the cursor, so the explosion lands where the ship was */
+  transform: translate(-50%, -50%);
   background: linear-gradient(to top, #00ff00, #98fb98);
   clip-path: polygon(50% 0%, 75% 75%, 50% 65%, 25% 75%);
   box-shadow: 0 0 10px white;
@@ -570,40 +532,12 @@ section#projects-section {
   box-shadow: 0 0 15px yellow, 0 0 30px red;
 }
 
-.laser {
-  position: absolute;
-  width: 5px;
-  height: 20px;
-  background: red;
-  box-shadow: 0 0 10px red;
-  animation: laserMove 1s infinite linear;
-}
-
-@keyframes laserMove {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-100vh);
-  }
-}
-
-#other-content {
-  position: relative;
-  z-index: 1;
-  height: 100vh;
-  background-color: #222;
-  color: white;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-/* Asteroid */
+/* Asteroid (moved with a 2D transform by script.js). No will-change here: a GPU layer
+   per asteroid made the see-through text boxes above flicker as asteroids came and went. */
 .asteroid {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 40px;
   height: 40px;
   background-color: #008000;
@@ -633,6 +567,8 @@ section#projects-section {
   position: absolute;
   width: 50px;
   height: 50px;
+  /* `translate` combines with the scale() animation below */
+  translate: -50% -50%;
   background: radial-gradient(circle, orange, red, black);
   border-radius: 50%;
   animation: explode 1s ease-out;
@@ -651,11 +587,51 @@ section#projects-section {
   }
 }
 
+/* Game HUD in the navbar */
 #timer-container {
+  gap: 0.75rem;
   color: #00ff00;
   font-family: "Press Start 2P", sans-serif;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+#best-time::after {
+  content: "|";
+  margin-left: 0.75rem;
+  opacity: 0.5;
+}
+
+#timer.is-record {
+  color: #fff;
+  text-shadow: 0 0 8px #00ff00;
+}
+
+#game-hint {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+#game-hint.is-new-best {
+  color: #fff;
+  opacity: 1;
+  animation: blink 0.5s infinite;
+}
+
+/* Touch screens and reduced motion: no game, so no HUD or ship */
+body.no-game #timer-container,
+body.no-game #spaceship {
+  display: none !important;
 }
 
 .custom-navbar {
   background-color: black;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-text-track-one,
+  .marquee-text-track-two,
+  #bio-text::after {
+    animation: none;
+  }
 }
